@@ -1,0 +1,9 @@
+[project]
+name = "roadscope"
+version = "1.0.0"
+requires-python = ">=3.11,<3.13"
+dependencies = ["flask>=3,<4", "tensorflow>=2.18,<2.22", "pillow>=10", "numpy>=1.26"]
+[tool.pdm]
+distribution = false
+[tool.pdm.scripts]
+web = "python app.py"

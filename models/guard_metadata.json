@@ -1,0 +1,30 @@
+{
+  "reference_count": 1500,
+  "calibration_count": 1349,
+  "threshold": 0.31675179441300305,
+  "validation_descriptor_acceptance": 0.9844329132690882,
+  "test_acceptance": {
+    "dry": [
+      443,
+      450
+    ],
+    "fresh_snow": [
+      440,
+      451
+    ],
+    "wet": [
+      442,
+      450
+    ]
+  },
+  "notes": "Data validasi dan referensi dipisah berdasarkan pembagian notebook; threshold dipilih pada validasi. Acceptance bukan akurasi klasifikasi dan tidak mengukur recall pada foto non-jalan.",
+  "seed": 55,
+  "screen_rule_validation_rejections": 0,
+  "screen_rule_test_rejections": 0,
+  "screen_rule_regression_examples": [
+    "cropped Colab preview",
+    "synthetic dark UI",
+    "synthetic light UI",
+    "synthetic document"
+  ]
+}

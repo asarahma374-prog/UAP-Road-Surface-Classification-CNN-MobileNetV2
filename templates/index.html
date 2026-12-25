@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Ringkasan{% endblock %}
+{% block content %}
+<header class="topbar">
+  <div><p>Ringkasan</p><h2 class="page-title">Studi kondisi permukaan jalan</h2></div>
+  <a class="topbar-course" href="{{ url_for('dataset') }}">Lihat dataset <span aria-hidden="true">↗</span></a>
+</header>
+    <section class="intro" aria-labelledby="hero-title">
+      <div class="intro-copy">
+        <h1 id="hero-title">Kenali jalan,<br><em>lewat satu foto.</em></h1>
+        <p class="lead">Bandingkan prediksi CNN dan MobileNetV2 untuk jalan kering, basah, atau bersalju.</p>
+        <a class="start-link" href="{{ url_for('analysis') }}">Mulai analisis <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="class-samples">
+        <div class="sample-board">
+          <span class="board-spark spark-one" aria-hidden="true">✧</span>
+          <span class="board-spark spark-two" aria-hidden="true">✦</span>
+          <div class="sample-photos">
+            <figure class="photo-dry"><span class="photo-tape" aria-hidden="true"></span><a href="{{ url_for('analysis', contoh='dry') }}" aria-label="Analisis contoh jalan kering"><img src="/static/examples/dry.jpg" alt="Foto sampel tekstur jalan kering"></a><figcaption><i class="dry-dot" aria-hidden="true">☀</i> Kering</figcaption></figure>
+            <figure class="photo-wet"><span class="photo-tape" aria-hidden="true"></span><a href="{{ url_for('analysis', contoh='wet') }}" aria-label="Analisis contoh jalan basah"><img src="/static/examples/wet.jpg" alt="Foto sampel tekstur jalan basah"></a><figcaption><i class="wet-dot" aria-hidden="true">☂</i> Basah</figcaption></figure>
+            <figure class="photo-snow"><span class="photo-tape" aria-hidden="true"></span><a href="{{ url_for('analysis', contoh='fresh_snow') }}" aria-label="Analisis contoh jalan salju"><img src="/static/examples/fresh_snow.jpg" alt="Foto sampel tekstur salju baru"></a><figcaption><i class="snow-dot" aria-hidden="true">❄</i> Salju</figcaption></figure>
+          </div>
+        </div>
+        <figcaption>Klik salah satu contoh foto RSCD untuk membukanya di Analisis.</figcaption>
+      </figure>
+    </section>
+    <div class="metrics" aria-label="Ringkasan eksperimen">
+      <div class="metric-snapshot snap-peach"><span>Citra valid</span><strong>8.999</strong><small>1 duplikat dihapus</small><i aria-hidden="true">✿</i></div>
+      <div class="metric-snapshot snap-lilac"><span>Citra uji</span><strong>1.351</strong><small>Untuk evaluasi model</small><i aria-hidden="true">✦</i></div>
+      <div class="metric-snapshot snap-mint"><span>Akurasi tertinggi</span><strong>80,90<small>%</small></strong><small>MobileNetV2</small><i aria-hidden="true">♧</i></div>
+    </div>
+<div class="home-links">
+  <a class="panel home-tile" href="{{ url_for('evaluation') }}"><span class="tile-icon icon-chart" aria-hidden="true">▥</span><span><b>Bandingkan model</b><small>Akurasi, kurva latih, dan confusion matrix</small></span><span aria-hidden="true">↗</span></a>
+  <a class="panel home-tile" href="{{ url_for('dataset') }}"><span class="tile-icon icon-dataset" aria-hidden="true">▦</span><span><b>Dataset &amp; audit</b><small>Contoh foto, pembagian data, dan sumber asli</small></span><span aria-hidden="true">↗</span></a>
+  <a class="panel home-tile" href="{{ url_for('methodology') }}"><span class="tile-icon icon-method" aria-hidden="true">≡</span><span><b>Ikuti alur analisis</b><small>Dari pemeriksaan citra hingga prediksi</small></span><span aria-hidden="true">↗</span></a>
+</div>
+{% endblock %}

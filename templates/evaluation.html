@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Evaluasi model{% endblock %}
+{% block content %}
+<header class="page-masthead mast-evaluation">
+  <div><h1>Evaluasi model</h1><p>Perbandingan performa pada 1.351 citra uji.</p></div>
+  <span class="mast-sticker chart-sticker" aria-hidden="true">▥</span>
+</header>
+  <section id="study" class="section study page-section">
+
+    <div class="split-summary">
+      <div><strong>Pembagian dataset</strong><small>6.299 latih · 1.349 validasi · 1.351 uji</small></div>
+      <div class="split-track" aria-label="Pembagian sekitar 70 persen latih, 15 persen validasi, dan 15 persen uji"><i></i><i></i><i></i></div>
+    </div>
+    <div class="eval-grid">
+      <article class="panel performance">
+        <div class="panel-head"><h3>Perbandingan metrik</h3><span>Skala 0–100%</span></div>
+        <div class="metric-group"><h4>Akurasi</h4><div class="metric-row"><span>CNN</span><div class="metric-track"><i style="width:78.46%"></i></div><b>78,46%</b></div><div class="metric-row mobile"><span>MobileNetV2</span><div class="metric-track"><i style="width:80.90%"></i></div><b>80,90%</b></div></div>
+        <div class="metric-group"><h4>Macro F1</h4><div class="metric-row"><span>CNN</span><div class="metric-track"><i style="width:78.09%"></i></div><b>78,09%</b></div><div class="metric-row mobile"><span>MobileNetV2</span><div class="metric-track"><i style="width:80.94%"></i></div><b>80,94%</b></div></div>
+        <table><thead><tr><th>Model</th><th>Test loss</th></tr></thead><tbody><tr><td>CNN</td><td>0,4797</td></tr><tr><td>MobileNetV2</td><td>0,4300</td></tr></tbody></table>
+      </article>
+      <article class="panel interpretation">
+        <h3>MobileNetV2 <em>lebih unggul.</em></h3><div class="delta">+2,44 <small>poin persentase akurasi</small></div>
+        <p>Transfer learning menghasilkan akurasi dan Macro F1 yang lebih tinggi daripada CNN pada data uji yang sama.</p><p>Perbedaan kondisi kering dan basah masih menjadi tantangan. Skor tinggi pada satu foto juga bukan jaminan hasil selalu benar.</p>
+      </article>
+    </div>
+    <details class="plots"><summary>Grafik pelatihan dan confusion matrix <span>+</span></summary>
+      <div class="plot-grid">
+        <figure><figcaption>CNN — Accuracy</figcaption><a class="plot-link" href="/static/evaluation/cnn_accuracy.png" aria-label="Perbesar Grafik akurasi CNN"><img loading="lazy" src="/static/evaluation/cnn_accuracy.png" alt="Grafik akurasi CNN"><span aria-hidden="true">↗</span></a></figure>
+        <figure><figcaption>CNN — Loss</figcaption><a class="plot-link" href="/static/evaluation/cnn_loss.png" aria-label="Perbesar Grafik loss CNN"><img loading="lazy" src="/static/evaluation/cnn_loss.png" alt="Grafik loss CNN"><span aria-hidden="true">↗</span></a></figure>
+        <figure><figcaption>MobileNetV2 — Accuracy</figcaption><a class="plot-link" href="/static/evaluation/mobile_accuracy.png" aria-label="Perbesar Grafik akurasi MobileNetV2"><img loading="lazy" src="/static/evaluation/mobile_accuracy.png" alt="Grafik akurasi MobileNetV2"><span aria-hidden="true">↗</span></a></figure>
+        <figure><figcaption>MobileNetV2 — Loss</figcaption><a class="plot-link" href="/static/evaluation/mobile_loss.png" aria-label="Perbesar Grafik loss MobileNetV2"><img loading="lazy" src="/static/evaluation/mobile_loss.png" alt="Grafik loss MobileNetV2"><span aria-hidden="true">↗</span></a></figure>
+        <figure><figcaption>CNN — Confusion matrix</figcaption><a class="plot-link" href="/static/evaluation/cnn_matrix.png" aria-label="Perbesar Confusion matrix CNN"><img loading="lazy" src="/static/evaluation/cnn_matrix.png" alt="Confusion matrix CNN"><span aria-hidden="true">↗</span></a></figure>
+        <figure><figcaption>MobileNetV2 — Confusion matrix</figcaption><a class="plot-link" href="/static/evaluation/mobile_matrix.png" aria-label="Perbesar Confusion matrix MobileNetV2"><img loading="lazy" src="/static/evaluation/mobile_matrix.png" alt="Confusion matrix MobileNetV2"><span aria-hidden="true">↗</span></a></figure>
+      </div><p class="chart-source">Grafik asli dari hasil eksekusi notebook UAP.</p>
+    </details>
+    <details class="plots"><summary>Classification report <span>+</span></summary><div class="report-grid">
+      <div><h4>CNN</h4><table><thead><tr><th>Kelas</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>Kering</td><td>0,7311</td><td>0,6222</td><td>0,6723</td><td>450</td></tr><tr><td>Salju</td><td>0,8868</td><td>0,9379</td><td>0,9116</td><td>451</td></tr><tr><td>Basah</td><td>0,7271</td><td>0,7933</td><td>0,7588</td><td>450</td></tr></tbody></table></div>
+      <div><h4>MobileNetV2</h4><table><thead><tr><th>Kelas</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>Kering</td><td>0,6996</td><td>0,7867</td><td>0,7406</td><td>450</td></tr><tr><td>Salju</td><td>0,9397</td><td>0,9335</td><td>0,9366</td><td>451</td></tr><tr><td>Basah</td><td>0,8010</td><td>0,7067</td><td>0,7509</td><td>450</td></tr></tbody></table></div>
+    </div></details>
+  </section>
+
+{% endblock %}
+{% block dialogs %}
+<dialog id="plot-dialog" aria-labelledby="plot-title">
+  <div class="dialog-head"><h2 id="plot-title">Grafik evaluasi</h2><button type="button" id="close-plot" aria-label="Tutup grafik">×</button></div>
+  <img id="plot-preview" alt="">
+</dialog>
+{% endblock %}
