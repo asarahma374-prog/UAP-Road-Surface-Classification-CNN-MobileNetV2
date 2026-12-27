@@ -8,7 +8,7 @@ Proyek Ujian Akhir Praktikum Pembelajaran Mesin 2026.
 | Identitas | Keterangan |
 |---|---|
 | Nama | Asa Saila Rahma |
-| NIM | 202310370311201 |git add README.md
+| NIM | 202310370311201 |
 | Program Studi | Informatika |
 | Universitas | Universitas Muhammadiyah Malang |
 | Kelas | A |
@@ -32,7 +32,7 @@ Sistem mengklasifikasikan gambar ke dalam tiga kategori:
 
 Proyek ini menggunakan dua model, yaitu Convolutional Neural Network (CNN) dan MobileNetV2, untuk membandingkan kemampuan masing-masing model dalam melakukan klasifikasi citra.
 
-Dashboard dikembangkan menggunakan Streamlit dengan tampilan interaktif bertema pastel scrapbook.
+Dashboard dikembangkan menggunakan Streamlit dengan konsep RoadScope - An Interactive Road Trip Experience, yang menggabungkan tema pastel scrapbook, navigasi perjalanan interaktif, ilustrasi lanskap, dan animasi.
 
 ## 2. Tujuan Proyek
 
@@ -187,7 +187,7 @@ Dashboard juga dilengkapi pilihan palet warna, animasi transisi halaman, efek sc
 - NumPy
 - Pandas
 - Pillow
-- HTML dan CSS
+- HTML, CSS, SVG, dan JavaScript
 - PDM
 - Google Colab
 - Git dan GitHub
