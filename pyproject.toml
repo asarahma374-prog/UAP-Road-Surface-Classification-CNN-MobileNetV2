@@ -1,9 +1,17 @@
 [project]
-name = "roadscope"
+name = "roadscope-streamlit"
 version = "1.0.0"
-requires-python = ">=3.11,<3.13"
-dependencies = ["flask>=3,<4", "tensorflow>=2.18,<2.22", "pillow>=10", "numpy>=1.26"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "streamlit>=1.42,<2",
+    "tensorflow==2.21.0; platform_system == 'Windows'",
+    "tensorflow-cpu==2.21.0; platform_system != 'Windows'",
+    "numpy>=1.26,<3",
+    "pillow>=10,<14",
+    "pandas>=2,<3",
+]
 [tool.pdm]
 distribution = false
 [tool.pdm.scripts]
-web = "python app.py"
+web = "streamlit run streamlit_app.py"
+verify = "python verify_streamlit.py"
