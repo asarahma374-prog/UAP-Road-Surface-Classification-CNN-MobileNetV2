@@ -1,6 +1,6 @@
 streamlit>=1.42,<2
 tensorflow==2.21.0; platform_system == "Windows"
 tensorflow-cpu==2.21.0; platform_system != "Windows"
-numpy>=1.26,<3
+numpy==1.26.4
 pillow>=10,<14
 pandas>=2,<3
